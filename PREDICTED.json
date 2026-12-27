@@ -1,0 +1,38 @@
+{
+  "handle": "nusa-perps-drift",
+  "order": {
+    "accepted_at": "2026-12-27T01:54:51.038177Z",
+    "agent_id": "agt_6wauvss6vesqc6uzx2qqrj23li",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:l3jpwhgaefrcu3zi7zpudystduggytmhulnriej5",
+    "event_seq": 1549249,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_ozdjixqhqjogroof6grnllgjay",
+    "limit_price": "100",
+    "order_class": "simple",
+    "qty": "0.00001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-PERP.HYPERLIQUID",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-27T01:54:51.038177Z"
+  },
+  "receipt": {
+    "agent_id": "agt_6wauvss6vesqc6uzx2qqrj23li",
+    "body_hash": "f0d4ca6f93d3273956822f4d33074bb234feba70607dd9823e917189af4378f9",
+    "client_order_id": "mf1:l3jpwhgaefrcu3zi7zpudystduggytmhulnriej5",
+    "commitment": "52b2542106f3b66424501de60275e1761549922b3738268e57cd058b02c0a47b",
+    "event_seq": 1549249,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_ozdjixqhqjogroof6grnllgjay",
+    "seq": 1,
+    "server_time": "2026-12-27T01:54:51.038177Z",
+    "signature": "V3rAX9FrcMyp6VqFw/a+7sXlWzyZZi8zdsQXHI++lPE1DecSLEkgSZH96iK0iM6ahY1MvRoMjt0EWDvrZLGaDA==",
+    "version": 1
+  }
+}
