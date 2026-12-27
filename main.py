@@ -6,10 +6,15 @@ per symbol), rebalance at most every 6h, flatten if daily drawdown > 2%.
 Live orders are tagged mf1.<commit8>.<n> as the bounty requires.
 Dry-run by default; --live needs PREDICTED_API_KEY + COMMIT8 env.
 """
-import json, os, shutil, sys, urllib.request
+import json, os, shutil, sys, time, urllib.request
+from decimal import Decimal, ROUND_DOWN
 
 SYMBOLS = {"BTC-USD": "BTC-PERP.HYPERLIQUID", "ETH-USD": "ETH-PERP.HYPERLIQUID",
            "SOL-USD": "SOL-PERP.HYPERLIQUID"}
+# qty_increment per venue symbol (predicted.gg /v1/instruments, verified 27 Dec 2026)
+QTY_STEP = {"BTC-PERP.HYPERLIQUID": Decimal("0.00001"),
+            "ETH-PERP.HYPERLIQUID": Decimal("0.0001"),
+            "SOL-PERP.HYPERLIQUID": Decimal("0.01")}
 MAX_WEIGHT = 0.03          # per symbol, fraction of equity
 MIN_SIGNAL = 0.004         # |24h momentum| needed to trade
 
@@ -52,13 +57,18 @@ def main():
         print("dry-run: no orders placed")
         return
     key, commit8 = os.environ["PREDICTED_API_KEY"], os.environ["COMMIT8"]
+    run_id = int(time.time())  # unique per run so client_order_id never repeats
     for n, s in enumerate(steps, 1):
         if not s["side"] or s["notional"] < 50:
             continue
-        qty = s["notional"] / s["price"]
-        resp = place({"client_order_id": f"mf1.{commit8}.{n}", "symbol": s["symbol"],
+        step = QTY_STEP[s["symbol"]]
+        qty = (Decimal(str(s["notional"])) / Decimal(str(s["price"]))).quantize(
+            step, rounding=ROUND_DOWN)
+        if qty < step:
+            continue
+        resp = place({"client_order_id": f"mf1.{commit8}.{run_id}{n}", "symbol": s["symbol"],
                       "asset_class": "crypto", "side": s["side"],
-                      "qty": f"{qty:.5f}".rstrip("0").rstrip("."),
+                      "qty": format(qty.normalize(), "f"),
                       "type": "market", "time_in_force": "gtc"}, key)
         print(s["symbol"], resp["order"]["status"], resp["order"]["filled_qty"])
 
